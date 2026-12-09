@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celestial Clan</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;color:#1C1A17;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:#8C6A3B}a:hover{color:#B8893A}
+.wrap{max-width:1100px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+
+/* ink band across the top, like a gakuran collar slash */
+.band{background:#1C1A17;color:#F4EEE2;clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:26px;padding-bottom:12px}
+.brand{font-family:Cinzel,serif;font-weight:900;letter-spacing:0.28em;color:#D9B26A;font-size:17px}
+.nav{display:flex;gap:26px;flex-wrap:wrap;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase}
+.nav a{color:#F4EEE2;text-decoration:none}
+.nav a:hover{color:#D9B26A}
+.hero{display:flex;align-items:center;gap:56px;flex-wrap:wrap;padding-top:40px;padding-bottom:150px}
+.logo{flex:1 1 340px;min-width:0;display:flex;justify-content:center;animation:slidein .9s cubic-bezier(.2,.7,.2,1) both}
+.logo img{width:100%;max-width:440px;height:auto;border-radius:28px;border:2px solid #B8893A;box-shadow:0 0 0 8px #1C1A17,0 0 0 10px #B8893A,0 30px 60px -20px rgba(28,26,23,0.6)}
+.greet{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:18px;animation:fadein .9s .25s both}
+.name{margin:0;font-family:Cinzel,serif;font-weight:900;font-size:clamp(34px,5.6vw,60px);line-height:1.02;letter-spacing:0.03em;text-wrap:balance}
+.name em{font-style:normal;color:#B8893A}
+.hello{margin:0;font-size:19px;line-height:1.55;color:#FFFFFF;max-width:520px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-block;padding:15px 30px;font-weight:700;text-decoration:none;font-size:14px;letter-spacing:0.14em;text-transform:uppercase}
+.btn-solid{background:#1C1A17;color:#D9B26A;border:2px solid #1C1A17}
+.btn-solid:hover{background:#B8893A;color:#1C1A17;border-color:#B8893A}
+.btn-line{border:2px solid #F4EEE2;color:#F4EEE2}
+.btn-line:hover{background:#F4EEE2;color:#1C1A17}
+
+/* gakuran brass buttons */
+.buttons{display:flex;justify-content:center;gap:18px;padding:8px 0 56px;flex-wrap:wrap}
+.buttons i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F2D89A,#B8893A 60%,#8C6A3B);box-shadow:0 0 0 2px #FFFFFF,0 0 0 3px #B8893A}
+
+.sec{padding-top:24px;padding-bottom:72px;display:flex;flex-direction:column;gap:22px}
+.h2{margin:0;font-family:Cinzel,serif;font-weight:900;font-size:34px;letter-spacing:0.08em;display:flex;align-items:center;gap:16px}
+.h2::after{content:"";flex:1 1 auto;height:2px;background:linear-gradient(90deg,#B8893A,transparent)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.member{position:relative;display:flex;flex-direction:column;gap:10px;padding:28px 24px;background:#FFFFFF;border:1px solid #E4DCCB;color:#1C1A17;text-decoration:none;min-width:0}
+.member::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:#B8893A}
+.member.lead{background:#1C1A17;color:#F4EEE2;border-color:#1C1A17}
+.member.lead::before{background:#D9B26A}
+.member .r{font-size:12px;color:#8C6A3B;font-weight:700;letter-spacing:0.2em;text-transform:uppercase}
+.member.lead .r{color:#D9B26A}
+.member .n{font-family:Cinzel,serif;font-weight:700;font-size:22px;letter-spacing:0.03em}
+.link{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 24px;border:1px solid #1C1A17;color:#1C1A17;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:0.1em;text-transform:uppercase;min-width:0}
+.link:hover{background:#1C1A17;color:#D9B26A}
+.link span:last-child{color:#B8893A}
+.foot{background:#1C1A17;color:#F4EEE2;clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)}
+.foot .in{max-width:1100px;margin:0 auto;padding:110px 32px 64px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;box-sizing:border-box}
+.foot .mark{font-family:Cinzel,serif;font-weight:900;font-size:15px;letter-spacing:0.3em;color:#D9B26A}
+
+@keyframes slidein{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.logo,.greet{animation:none}}
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .nav{gap:14px;font-size:11px}
+  .hero{gap:32px;padding-top:24px;padding-bottom:110px}
+  .logo img{max-width:100%}
+  .h2{font-size:26px}
+  .grid3,.grid2{grid-template-columns:minmax(0,1fr)}
+  .foot .in{padding:90px 18px 48px}
+  .actions .btn{flex:1 1 auto;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div style="width:100%;box-sizing:border-box;background:#FFFFFF">
+
+  <div class="band">
+    <div class="wrap">
+      <header class="hdr">
+        <span class="brand">CELESTIAL</span>
+        <nav class="nav">
+          <a href="#members">Members</a>
+          <a href="#links">Links</a>
+        </nav>
+      </header>
+      <section class="hero">
+        <div class="logo">
+          <img src="logo.png" alt="Celestial clan logo">
+        </div>
+        <div class="greet">
+          <h1 class="name">Welcome back, <em>Commander</em></h1>
+          <p class="hello">The clan is ready, and every step forward begins with your command.</p>
+          <div class="actions">
+            <a class="btn btn-solid" href="https://discord.gg/YOUR-INVITE">Join our Discord</a>
+            <a class="btn btn-line" href="specter-king.html">Leader profile</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="buttons" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <div class="wrap">
+    <section id="members" class="sec" style="padding-top:0">
+      <h2 class="h2">Members</h2>
+      <div class="grid3">
+        <a class="member lead" href="specter-king.html">
+          <span class="r">Leader</span>
+          <span class="n">Specter King</span>
+        </a>
+        <div class="member">
+          <span class="r">Grand Duke I</span>
+          <span class="n">[MEMBER NAME]</span>
+        </div>
+        <div class="member">
+          <span class="r">Grand Duke II</span>
+          <span class="n">[MEMBER NAME]</span>
+        </div>
+        <a class="member" href="sciarra-laurent.html">
+          <span class="r">Member</span>
+          <span class="n">Sciarra Laurent</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section id="links" class="sec">
+      <h2 class="h2">Links</h2>
+      <div class="grid2">
+        <a class="link" href="https://discord.gg/YOUR-INVITE"><span>Discord</span><span>→</span></a>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <div class="in">
+      <span class="mark">CELESTIAL</span>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
